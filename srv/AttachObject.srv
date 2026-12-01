@@ -37,6 +37,11 @@ int32 num_spheres 0
 # Robot configuration the payload is attached at, in the order of the planner's
 # joint_names. Empty -> the robot's current configuration (unchanged).
 sensor_msgs/JointState start_pose
+# The payload's collision spheres, given instead of fitted: x y z radius (m) per
+# sphere, in the frame of `pose` (object_name empty) or of the named obstacle's
+# pose. Empty -> fitted from the geometry as above (unchanged). More spheres than
+# the attach link allocates -> the attach fails.
+float64[] spheres
 ---
 # Response fields
 bool success
