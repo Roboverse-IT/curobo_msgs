@@ -24,6 +24,21 @@ bool    execute true                         # plan + execute, or plan only
 # Slows the returned and executed legs down: times divided by this factor,
 # velocities multiplied by it. 0 -> as planned.
 float64 time_dilation_factor 0.0
+# Where the grasping arms go after the lift (e.g. a drop waypoint), as joint names and
+# positions. Empty -> not checked. Set -> a grasp is kept only when its lift end reaches it
+# without the robot (and what it holds) running into itself: a straight joint line, else a
+# joint-space plan; when neither, the same approach solution wound the other way, then the
+# next one. Checked only, never returned or executed.
+sensor_msgs/JointState next_joint_target
+# What each grasping frame holds after the grasp, for that check: one entry per
+# grasp_tool_frames entry (in its order), or none. held_object_poses[i] is the object's pose
+# in the planning frame; held_object_sphere_counts[i] spheres follow in held_object_spheres
+# (x y z radius each, in the frame of that pose); held_object_links[i] is the robot link
+# they ride on (the frame's attach link). A count of 0 -> that frame holds nothing modelled.
+geometry_msgs/Pose[] held_object_poses
+int32[] held_object_sphere_counts
+float64[] held_object_spheres
+string[] held_object_links
 ---
 bool success
 string message
